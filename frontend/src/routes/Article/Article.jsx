@@ -7,6 +7,7 @@ import ArticleTags from "../../components/ArticleTags";
 import BannerContainer from "../../components/BannerContainer";
 import { useAuth } from "../../context/AuthContext";
 import getArticle from "../../services/getArticle";
+import getArticleStats from "../../helpers/articleStats";
 
 function Article() {
   const { state } = useLocation();
@@ -15,6 +16,8 @@ function Article() {
   const { headers, isAuth } = useAuth();
   const navigate = useNavigate();
   const { slug } = useParams();
+
+  const stats = getArticleStats(body);
 
   useEffect(() => {
     if (state) return;
@@ -41,6 +44,13 @@ function Article() {
           <div className="col-md-12">
             {body && <Markdown options={{ forceBlock: true }}>{body}</Markdown>}
             <ArticleTags tagList={tagList} />
+            {stats.totalWords > 0 ? (
+              <p className="text-muted mt-3">
+                本文共 {stats.totalWords} 字,预计阅读 {stats.readingMinutes} 分钟
+              </p>
+            ) : (
+              <p className="text-muted mt-3">本文共 0 字</p>
+            )}
           </div>
         </div>
 
