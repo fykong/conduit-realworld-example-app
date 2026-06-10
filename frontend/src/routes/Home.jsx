@@ -14,7 +14,7 @@ function Home() {
       {!isAuth && (
         <BannerContainer>
           <h1 className="logo-font">conduit</h1>
-          <p>A place to share your knowledge.</p>
+          <p>分享你的知识，连接世界。</p>
         </BannerContainer>
       )}
       <ContainerRow type="page">
